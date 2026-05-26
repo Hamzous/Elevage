@@ -3,12 +3,15 @@ public class Poulet extends Volaille {
     private static final double POIDS_ABATTAGE = 2.5; // Poids d'abattage fixe pour poulets
     
     // Constructeur
-    public Poulet(String numeroIdentification, double poids) {
+    public Poulet(String numeroIdentification, double poids) throws PoidsInvalideException{
         super(numeroIdentification, poids);
     }
     
     @Override
-    public void enregistrerPrix(double prix) {
+    public void enregistrerPrix(double prix) throws PrixInvalideException{
+        if (prix <= 0) {
+            throw new PrixInvalideException(prix) ;
+        }
         prixAuKilo = prix;
     }
     
@@ -28,7 +31,10 @@ public class Poulet extends Volaille {
     }
     
     @Override
-    public void majPrix(double nouveauPrix) {
+    public void majPrix(double nouveauPrix) throws PrixInvalideException{
+        if (nouveauPrix <= 0){
+            throw new PrixInvalideException(nouveauPrix) ;
+        }
         prixAuKilo = nouveauPrix;
     }
     
@@ -38,11 +44,11 @@ public class Poulet extends Volaille {
         System.out.println("Numéro: " + numeroIdentification);
         System.out.println("Poids: " + poids + " kg");
         System.out.println("Age: " + age + " semaines");
-        System.out.println("Prix au kilo: " + prixAuKilo + " €");
+        System.out.println("Prix au kilo: " + prixAuKilo + " Euros ");
         System.out.println("Poids d'abattage: " + POIDS_ABATTAGE + " kg");
         System.out.println("Prêt à abattre: " + (isPretAAbattre() ? "OUI" : "NON"));
         if (isPretAAbattre()) {
-            System.out.println("Valeur: " + (poids * prixAuKilo) + " €");
+            System.out.println("Valeur: " + (poids * prixAuKilo) + " Euros ");
         }
         System.out.println();
     }
