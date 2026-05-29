@@ -48,7 +48,7 @@ public class Canard extends Volaille {
         System.out.println("Poids d'abattage: " + POIDS_ABATTAGE + " kg");
         System.out.println("Prêt à abattre: " + (isPretAAbattre() ? "OUI" : "NON"));
         if (isPretAAbattre()) {
-            System.out.println( "Valeur: " + String.format("%.2f"  , (poids * prixAuKilo)) + "Euros"); 
+            System.out.println( "Valeur: " + String.format("%.2f"  , (poids * prixAuKilo )) + " Euros"); 
         }
         System.out.println();
     }
